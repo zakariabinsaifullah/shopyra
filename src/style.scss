@@ -1,0 +1,197 @@
+@font-face {
+	font-family: 'Bricolage Grotesque';
+	font-style: normal;
+	font-weight: 400 800;
+	font-display: swap;
+	src: url('./fonts/bricolage-grotesque-variable.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Instrument Sans';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('./fonts/instrument-sans-variable.woff2') format('woff2');
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: #f7f7f2;
+	color: #0d2b20;
+	font-family: 'Instrument Sans', system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: #0f8a5f;
+	text-decoration: none;
+}
+
+a:hover {
+	color: #0a5c40;
+}
+
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: rgba(247, 247, 242, 0.92);
+	backdrop-filter: blur(12px);
+	border-bottom: 1px solid rgba(13, 43, 32, 0.08);
+
+	&__inner {
+		max-width: 1180px;
+		margin: 0 auto;
+		padding: 0 24px;
+		height: 68px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+	}
+
+	&__logo {
+		display: flex;
+		align-items: baseline;
+		gap: 2px;
+		font-family: 'Bricolage Grotesque', sans-serif;
+		font-weight: 800;
+		font-size: 24px;
+		color: #0d2b20;
+		letter-spacing: -0.5px;
+
+		&:hover {
+			color: #0d2b20;
+		}
+
+		&-dot {
+			color: #0f8a5f;
+			font-size: 28px;
+			line-height: 0;
+		}
+
+		&-tld {
+			font-size: 13px;
+			font-weight: 600;
+			color: #0f8a5f;
+		}
+	}
+
+	&__nav {
+		display: flex;
+		align-items: center;
+		gap: 28px;
+		font-size: 15px;
+		font-weight: 500;
+	}
+
+	&__link {
+		color: #0d2b20;
+
+		&:hover {
+			color: #0f8a5f;
+		}
+
+		&--active {
+			color: #0f8a5f;
+			font-weight: 600;
+
+			&:hover {
+				color: #0f8a5f;
+			}
+		}
+	}
+
+	&__cta {
+		background: linear-gradient(120deg, #0f8a5f, #0d2b20);
+		color: #f7f7f2;
+		padding: 10px 20px;
+		border-radius: 99px;
+		font-weight: 600;
+		font-size: 14px;
+
+		&:hover {
+			background: linear-gradient(120deg, #12a371, #0f3a2a);
+			color: #fff;
+		}
+	}
+}
+
+.site-footer {
+	background: radial-gradient(800px 400px at 90% 0%, rgba(15, 138, 95, 0.35), transparent 60%),
+		linear-gradient(160deg, #0a2118, #081e15);
+	color: rgba(247, 247, 242, 0.7);
+
+	&__inner {
+		max-width: 1180px;
+		margin: 0 auto;
+		padding: 56px 24px 32px;
+	}
+
+	&__top {
+		display: grid;
+		grid-template-columns: 1.4fr 1fr 1fr 1fr;
+		gap: 40px;
+		padding-bottom: 40px;
+		border-bottom: 1px solid rgba(247, 247, 242, 0.12);
+	}
+
+	&__logo {
+		margin: 0 0 12px;
+		font-family: 'Bricolage Grotesque', sans-serif;
+		font-weight: 800;
+		font-size: 24px;
+		color: #f7f7f2;
+		letter-spacing: -0.5px;
+
+		&-dot {
+			color: #c8f04f;
+		}
+
+		&-tld {
+			font-size: 13px;
+			font-weight: 600;
+			color: #c8f04f;
+		}
+	}
+
+	&__tagline {
+		margin: 0;
+		font-size: 14px;
+		line-height: 1.6;
+		max-width: 280px;
+	}
+
+	&__nav {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		font-size: 14px;
+	}
+
+	&__nav-title {
+		color: #f7f7f2;
+		font-size: 13px;
+		letter-spacing: 1px;
+		text-transform: uppercase;
+		margin-bottom: 4px;
+	}
+
+	&__link {
+		color: rgba(247, 247, 242, 0.7);
+
+		&:hover {
+			color: #c8f04f;
+		}
+	}
+
+	&__copyright {
+		margin: 24px 0 0;
+		font-size: 13px;
+		color: rgba(247, 247, 242, 0.45);
+	}
+}

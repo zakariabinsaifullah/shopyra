@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Blog post — Shopyra</title>
+<meta name="description" content="A post from the Shopyra blog — Shopify tips, conversion and store design guides.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#F7F7F2;color:#0D2B20;font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:#0F8A5F;text-decoration:none}
+  a:hover{color:#0A5C40}
+</style>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:50;background:rgba(247,247,242,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(13,43,32,.08)">
+  <div style="max-width:1180px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="Home.dc.html" aria-label="Shopyra home" style="display:flex;align-items:baseline;gap:2px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;color:#0D2B20;letter-spacing:-0.5px">shopyra<span style="color:#0F8A5F;font-size:28px;line-height:0">.</span><span style="font-size:13px;font-weight:600;color:#0F8A5F">io</span></a>
+    <nav aria-label="Main" style="display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500">
+      <a href="Home.dc.html#apps" style="color:#0D2B20" style-hover="color:#0F8A5F">Apps</a>
+      <a href="Home.dc.html#why" style="color:#0D2B20" style-hover="color:#0F8A5F">Why Shopyra</a>
+      <a href="Blog.dc.html" style="color:#0F8A5F;font-weight:600">Blog</a>
+      <a href="Home.dc.html#faq" style="color:#0D2B20" style-hover="color:#0F8A5F">FAQ</a>
+      <a href="Home.dc.html#apps" style="background:linear-gradient(120deg,#0F8A5F,#0D2B20);color:#F7F7F2;padding:10px 20px;border-radius:99px;font-weight:600;font-size:14px" style-hover="background:linear-gradient(120deg,#12A371,#0F3A2A);color:#fff">Explore apps</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article data-screen-label="Blog post">
+  <div style="max-width:760px;margin:0 auto;padding:64px 24px 0">
+    <a href="Blog.dc.html" style="font-size:14px;font-weight:600;color:#0F8A5F">← All posts</a>
+    <div style="display:flex;align-items:center;gap:12px;margin:24px 0 16px">
+      <span style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:99px;background:rgba(15,138,95,.1);color:#0F8A5F">{{ post.tag }}</span>
+      <span style="font-size:13.5px;color:#4A5D54">{{ post.date }} · {{ post.readTime }} min read</span>
+    </div>
+    <h1 style="margin:0 0 20px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-1.2px;text-wrap:pretty">{{ post.title }}</h1>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:36px">
+      <span style="width:40px;height:40px;border-radius:50%;background:#C8F04F;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#0D2B20">S</span>
+      <span style="display:flex;flex-direction:column">
+        <strong style="font-size:14px">Shopyra Team</strong>
+        <span style="font-size:12.5px;color:#4A5D54">shopyra.io</span>
+      </span>
+    </div>
+  </div>
+  <div style="max-width:980px;margin:0 auto;padding:0 24px">
+    <img src="{{ post.img }}" alt="{{ post.title }}" style="width:100%;aspect-ratio:21/9;object-fit:cover;display:block;border-radius:22px;background:#E5E2D9">
+  </div>
+  <div style="max-width:700px;margin:0 auto;padding:44px 24px 72px;font-size:17.5px;line-height:1.75;color:#233B31">
+    <sc-for list="{{ paragraphs }}" as="para" hint-placeholder-count="4">
+      <p style="margin:0 0 24px;text-wrap:pretty">{{ para.text }}</p>
+    </sc-for>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <sc-for list="{{ tags }}" as="t" hint-placeholder-count="3">
+        <span style="font-size:13px;font-weight:600;padding:6px 14px;border-radius:99px;background:rgba(15,138,95,.1);color:#0F8A5F">#{{ t.name }}</span>
+      </sc-for>
+    </div>
+  </div>
+</article>
+
+<!-- Read next -->
+<section data-screen-label="Read next" style="border-top:1px solid rgba(13,43,32,.08);padding:64px 0 96px">
+  <div style="max-width:1180px;margin:0 auto;padding:0 24px">
+    <h2 style="margin:0 0 32px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px;letter-spacing:-0.8px">Read next</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px">
+      <sc-for list="{{ related }}" as="post" hint-placeholder-count="3">
+        <a href="{{ post.href }}" style="display:flex;flex-direction:column;background:#fff;border:1px solid rgba(13,43,32,.08);border-radius:18px;overflow:hidden;color:#0D2B20;transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-4px);box-shadow:0 16px 40px rgba(13,43,32,.12);color:#0D2B20">
+          <img src="{{ post.img }}" alt="{{ post.title }}" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#E5E2D9">
+          <div style="padding:20px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0F8A5F">{{ post.tag }}</span>
+            <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px;line-height:1.3;letter-spacing:-0.3px">{{ post.title }}</h3>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="background:radial-gradient(800px 400px at 90% 0%, rgba(15,138,95,.35), transparent 60%),linear-gradient(160deg,#0A2118,#081E15);color:rgba(247,247,242,.7)">
+  <div style="max-width:1180px;margin:0 auto;padding:40px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <a href="Home.dc.html" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;color:#F7F7F2;letter-spacing:-0.5px">shopyra<span style="color:#C8F04F">.</span><span style="font-size:12px;font-weight:600;color:#C8F04F">io</span></a>
+    <nav aria-label="Footer" style="display:flex;gap:24px;font-size:14px">
+      <a href="Home.dc.html#apps" style="color:rgba(247,247,242,.7)" style-hover="color:#C8F04F">Apps</a>
+      <a href="Blog.dc.html" style="color:rgba(247,247,242,.7)" style-hover="color:#C8F04F">Blog</a>
+      <a href="mailto:hello@shopyra.io" style="color:rgba(247,247,242,.7)" style-hover="color:#C8F04F">Contact</a>
+    </nav>
+    <p style="margin:0;font-size:13px;color:rgba(247,247,242,.45)">© 2026 Shopyra</p>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    post: { title: "Loading post…", tag: "Blog", date: "", readTime: "", img: "https://picsum.photos/seed/shopyraload/1200/520", body: "" },
+    related: [],
+    tags: []
+  };
+
+  componentDidMount() {
+    const id = parseInt(new URLSearchParams(location.search).get("id") || "1", 10);
+    fetch("https://dummyjson.com/posts/" + id)
+      .then(r => r.json())
+      .then(p => {
+        const title = p.title.replace(/\w\S*/g, t => t.charAt(0).toUpperCase() + t.slice(1));
+        document.title = title + " — Shopyra Blog";
+        this.setState({
+          post: {
+            title,
+            tag: (p.tags && p.tags[0]) ? p.tags[0] : "Ecommerce",
+            date: this.fakeDate(id),
+            readTime: 3 + (p.id % 5),
+            img: "https://picsum.photos/seed/shopyra" + p.id + "/1200/520",
+            body: p.body
+          },
+          tags: (p.tags || []).map(t => ({ name: t }))
+        });
+      })
+      .catch(() => this.setState({ post: { ...this.state.post, title: "Couldn't load this post", body: "The demo feed didn't respond — in production this page will read from your WordPress REST API." } }));
+
+    fetch("https://dummyjson.com/posts?limit=4&skip=" + (id % 10 + 10))
+      .then(r => r.json())
+      .then(data => {
+        const related = (data.posts || []).slice(0, 3).map(p => ({
+          title: p.title.replace(/\w\S*/g, t => t.charAt(0).toUpperCase() + t.slice(1)),
+          tag: (p.tags && p.tags[0]) ? p.tags[0] : "Ecommerce",
+          img: "https://picsum.photos/seed/shopyra" + p.id + "/900/510",
+          href: "Blog Post.dc.html?id=" + p.id
+        }));
+        this.setState({ related });
+      })
+      .catch(() => {});
+  }
+
+  fakeDate(i) {
+    const d = new Date(2026, 6, 7);
+    d.setDate(d.getDate() - (i % 12) * 9);
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  renderVals() {
+    const body = this.state.post.body || "";
+    const sentences = body.split(". ").filter(Boolean);
+    const paragraphs = [];
+    for (let i = 0; i < sentences.length; i += 2) {
+      let text = sentences.slice(i, i + 2).join(". ").trim();
+      if (text && !text.endsWith(".")) text += ".";
+      if (text) paragraphs.push({ text });
+    }
+    return {
+      post: this.state.post,
+      paragraphs: paragraphs.length ? paragraphs : [{ text: "Loading article…" }],
+      related: this.state.related,
+      tags: this.state.tags
+    };
+  }
+}
+</script>
+</body>
+</html>
